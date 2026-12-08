@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Skip unrelated nodes in sanitizer transformers before allocating them
+
 ## 1.8.0
 
 - Drop Ruby 3.0, 3.1, 3.2 support
