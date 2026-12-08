@@ -749,6 +749,62 @@ describe Qiita::Markdown::Processor do
         end
       end
 
+      context "with <li> outside of list" do
+        let(:markdown) do
+          <<-MARKDOWN.strip_heredoc
+            <div><li>a</li></div>
+          MARKDOWN
+        end
+
+        it "strips <li> and keeps its children" do
+          should eq <<-HTML.strip_heredoc
+            <div>a</div>
+          HTML
+        end
+      end
+
+      context "with <li> nested deeply inside of list" do
+        let(:markdown) do
+          <<-MARKDOWN.strip_heredoc
+            <ul><div><li>a</li></div></ul>
+          MARKDOWN
+        end
+
+        it "keeps <li>" do
+          should eq <<-HTML.strip_heredoc
+            <ul><div><li>a</li></div></ul>
+          HTML
+        end
+      end
+
+      context "with table parts outside of table" do
+        let(:markdown) do
+          <<-MARKDOWN.strip_heredoc
+            <div><tr><td>a</td></tr></div>
+          MARKDOWN
+        end
+
+        it "strips table parts and keeps their children" do
+          should eq <<-HTML.strip_heredoc
+            <div>a</div>
+          HTML
+        end
+      end
+
+      context "with table parts nested deeply inside of table" do
+        let(:markdown) do
+          <<-MARKDOWN.strip_heredoc
+            <table><tbody><tr><td><div><table><tr><td>a</td></tr></table></div></td></tr></tbody></table>
+          MARKDOWN
+        end
+
+        it "keeps table parts" do
+          should eq <<-HTML.strip_heredoc
+            <table><tbody><tr><td><div><table><tr><td>a</td></tr></table></div></td></tr></tbody></table>
+          HTML
+        end
+      end
+
       context "with footenotes syntax" do
         let(:markdown) do
           <<-MARKDOWN.strip_heredoc
