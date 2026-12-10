@@ -17,6 +17,9 @@ module Qiita
         ].flatten.freeze
 
         def self.call(**args)
+          # Skip other elements before allocating an instance; this runs for every node.
+          return unless args[:node_name] == "iframe"
+
           new(**args).transform
         end
 

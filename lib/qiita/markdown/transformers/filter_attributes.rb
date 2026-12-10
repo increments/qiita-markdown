@@ -34,6 +34,9 @@ module Qiita
         DELIMITER = " "
 
         def self.call(**args)
+          # Skip elements without filters before allocating an instance; this runs for every node.
+          return unless FILTERS.key?(args[:node_name])
+
           new(**args).transform
         end
 
