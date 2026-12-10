@@ -1,5 +1,7 @@
 ## Unreleased
 
+## 1.8.1
+
 - Skip unrelated nodes in sanitizer transformers before allocating them
 
 ## 1.8.0
